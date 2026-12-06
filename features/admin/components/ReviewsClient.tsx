@@ -268,10 +268,15 @@ export function ReviewsClient({ result, query }: ReviewsClientProps) {
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4"
           onClick={() => setViewingImages(null)}
         >
-          <div className="flex max-w-2xl flex-wrap gap-3" onClick={(event) => event.stopPropagation()}>
+          {/* max-h-full + overflow-y-auto: several photos wrap taller than the
+              viewport, and a centred fixed overlay can't otherwise scroll. */}
+          <div
+            className="flex max-h-full max-w-2xl flex-wrap gap-3 overflow-y-auto overscroll-contain"
+            onClick={(event) => event.stopPropagation()}
+          >
             {viewingImages.images.map((image) => (
               // eslint-disable-next-line @next/next/no-img-element -- Cloudinary review photo, full-size lightbox view
-              <img key={image.id} src={image.imageUrl} alt="Customer photo" className="max-h-80 rounded-lg object-contain" />
+              <img key={image.id} src={image.imageUrl} alt="Customer photo" className="max-h-80 max-w-full rounded-lg object-contain" />
             ))}
           </div>
         </div>

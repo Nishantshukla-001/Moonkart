@@ -97,7 +97,9 @@ export function AddressFormDialog({ open, onOpenChange, address, onSaved }: Addr
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-lg">
+      {/* Height cap + scrolling come from DialogContent (100dvh-based, so it
+          also fits mobile browsers whose toolbar shrinks the visible viewport). */}
+      <DialogContent className="sm:max-w-lg">
         <DialogHeader>
           <DialogTitle>{address ? "Edit Address" : "Add Address"}</DialogTitle>
           <DialogDescription>
